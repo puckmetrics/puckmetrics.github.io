@@ -3,9 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Average Goals Per Game by Year — NHL Fun Stats</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥅</text></svg>">
+<title>Average Goals Per Game by Year — Puckmetrics</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
+<script src="assets/theme.js"></script>
 <script src="assets/stats-utils.js"></script>
 </head>
 <body>
@@ -13,19 +17,7 @@
 <div class="shell">
   <aside class="sidebar">
     <a class="sidebar-logo" href="index.html">
-      <svg viewBox="0 0 100 110" aria-hidden="true">
-        <path d="M50 4 L92 18 V52 C92 82 74 100 50 108 C26 100 8 82 8 52 V18 Z" fill="var(--surface)" stroke="var(--accent)" stroke-width="4"/>
-        <g stroke="var(--accent)" stroke-width="7" stroke-linecap="round">
-          <line x1="28" y1="28" x2="72" y2="76"/>
-          <line x1="72" y1="28" x2="28" y2="76"/>
-        </g>
-        <circle cx="50" cy="60" r="12" fill="var(--text)"/>
-        <path d="M22 88 C36 96 64 96 78 88" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
-      </svg>
-      <span class="wordmark">
-        <span class="nhl">NHL</span>
-        <span class="sub">Fun Stats</span>
-      </span>
+      <img class="sidebar-logo-img" src="assets/puckmetrics-logo.png" alt="Puckmetrics">
     </a>
 
     <nav class="sidebar-nav">
@@ -48,16 +40,17 @@
     </nav>
 
     <div class="sidebar-footer">
-      Fun, shareable NHL history stats — built for video &amp; social.
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">Rink Dark</button>
+      <p>Puckmetrics — shareable NHL history &amp; analytics for video &amp; social.</p>
     </div>
   </aside>
 
   <main class="main">
     <div class="page">
       <header class="page-header">
-        <div class="eyebrow">NHL Fun Stats · Seasons</div>
+        <div class="eyebrow">Puckmetrics · Seasons</div>
         <h1>Average Goals Per Game by Year</h1>
-        <p class="subtitle">Average goals scored per game (both teams combined), NHL regular season, for each season from 1940-41 to 2025-26. The red line marks the average over that span. Data: team_season_standings (Supabase).</p>
+        <p class="subtitle">Average goals scored per game (both teams combined), NHL regular season, for each season from 1940-41 to 2025-26. The dashed green line marks the average over that span. Data: team_season_standings (Supabase).</p>
       </header>
 
       <div class="stat-row" id="stat-row"></div>
@@ -113,7 +106,7 @@
         <p class="note">Sign in with GitHub to leave a comment or reaction.</p>
         <div class="giscus"></div>
         <script src="https://giscus.app/client.js"
-          data-repo="nhl-fun-stats/nhl-fun-stats.github.io"
+          data-repo="puckmetrics/puckmetrics.github.io"
           data-repo-id="R_kgDOT7wLwg"
           data-category="Announcements"
           data-category-id="DIC_kwDOT7wLws4DDnZb"
@@ -131,7 +124,7 @@
 
       <footer class="page-footer">
         Source: api-web.nhle.com (NHL) · regular season only · 2004-05 missing (lockout) · 2026-27 excluded (not yet played)
-        <div class="page-views"><img src="https://hits.sh/nhl-fun-stats.github.io/goals-per-game.html.svg?style=flat-square&label=page%20views&color=1d6fa5" alt="page views"></div>
+        <div class="page-views"><img src="https://hits.sh/puckmetrics.github.io/goals-per-game.html.svg?style=flat-square&label=page%20views&color=0088e8" alt="page views"></div>
       </footer>
     </div>
   </main>
@@ -301,7 +294,7 @@ overlay.addEventListener('pointermove', e => updateHover(e.clientX, e.clientY));
 overlay.addEventListener('pointerleave', clearHover);
 
 // --- reactions (no sign-in required) ---
-const REACTION_NAMESPACE = 'nhl-fun-stats-github-io';
+const REACTION_NAMESPACE = 'puckmetrics-github-io';
 const REACTION_PAGE = 'goals-per-game';
 
 function reactionStorageKey(key){ return `reacted-${REACTION_PAGE}-${key}`; }

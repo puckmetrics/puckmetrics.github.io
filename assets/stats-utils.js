@@ -1,5 +1,5 @@
 /**
- * Shared stat-math helpers for NHL Fun Stats pages.
+ * Shared stat-math helpers for Puckmetrics pages.
  * Load this before a page's own <script> block.
  */
 

@@ -3,9 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Players by Country — NHL Fun Stats</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥅</text></svg>">
+<title>Players by Country — Puckmetrics</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/styles.css">
+<script src="assets/theme.js"></script>
 <script src="assets/stats-utils.js"></script>
 </head>
 <body>
@@ -13,19 +17,7 @@
 <div class="shell">
   <aside class="sidebar">
     <a class="sidebar-logo" href="index.html">
-      <svg viewBox="0 0 100 110" aria-hidden="true">
-        <path d="M50 4 L92 18 V52 C92 82 74 100 50 108 C26 100 8 82 8 52 V18 Z" fill="var(--surface)" stroke="var(--accent)" stroke-width="4"/>
-        <g stroke="var(--accent)" stroke-width="7" stroke-linecap="round">
-          <line x1="28" y1="28" x2="72" y2="76"/>
-          <line x1="72" y1="28" x2="28" y2="76"/>
-        </g>
-        <circle cx="50" cy="60" r="12" fill="var(--text)"/>
-        <path d="M22 88 C36 96 64 96 78 88" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" opacity="0.5"/>
-      </svg>
-      <span class="wordmark">
-        <span class="nhl">NHL</span>
-        <span class="sub">Fun Stats</span>
-      </span>
+      <img class="sidebar-logo-img" src="assets/puckmetrics-logo.png" alt="Puckmetrics">
     </a>
 
     <nav class="sidebar-nav">
@@ -48,7 +40,8 @@
     </nav>
 
     <div class="sidebar-footer">
-      Fun, shareable NHL history stats — built for video &amp; social.
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">Rink Dark</button>
+      <p>Puckmetrics — shareable NHL history &amp; analytics for video &amp; social.</p>
     </div>
   </aside>
 
@@ -85,7 +78,7 @@
 
       <div class="page">
         <header class="page-header">
-          <div class="eyebrow">NHL Fun Stats · Players</div>
+          <div class="eyebrow">Puckmetrics · Players</div>
           <h1>Players by Country</h1>
           <p class="subtitle">Where NHL players have come from, season by season, since 1940-41. A player counts toward a season only if they played at least 5 games that season. Use the filters to zoom into a country, draft round, team, or year range. Data: players + stats (Supabase).</p>
         </header>
@@ -173,7 +166,7 @@
           <p class="note">Sign in with GitHub to leave a comment or reaction.</p>
           <div class="giscus"></div>
           <script src="https://giscus.app/client.js"
-            data-repo="nhl-fun-stats/nhl-fun-stats.github.io"
+            data-repo="puckmetrics/puckmetrics.github.io"
             data-repo-id="R_kgDOT7wLwg"
             data-category="Announcements"
             data-category-id="DIC_kwDOT7wLws4DDnZb"
@@ -191,7 +184,7 @@
 
         <footer class="page-footer">
           Source: players + stats tables · a player-season counts only with 5+ games played · 2004-05 excluded (lockout)
-          <div class="page-views"><img src="https://hits.sh/nhl-fun-stats.github.io/players-by-country.html.svg?style=flat-square&label=page%20views&color=1d6fa5" alt="page views"></div>
+          <div class="page-views"><img src="https://hits.sh/puckmetrics.github.io/players-by-country.html.svg?style=flat-square&label=page%20views&color=0088e8" alt="page views"></div>
         </footer>
       </div>
 
@@ -254,7 +247,7 @@ const COUNTRY_META = {
 
 const TEAM_NAMES = {"1":"New Jersey Devils","2":"New York Islanders","3":"New York Rangers","4":"Philadelphia Flyers","5":"Pittsburgh Penguins","6":"Boston Bruins","7":"Buffalo Sabres","8":"Montreal Canadiens","9":"Ottawa Senators","10":"Toronto Maple Leafs","11":"Atlanta Thrashers","12":"Carolina Hurricanes","13":"Florida Panthers","14":"Tampa Bay Lightning","15":"Washington Capitals","16":"Chicago Blackhawks","17":"Detroit Red Wings","18":"Nashville Predators","19":"St. Louis Blues","20":"Calgary Flames","21":"Colorado Avalanche","22":"Edmonton Oilers","23":"Vancouver Canucks","24":"Anaheim Ducks","25":"Dallas Stars","26":"Los Angeles Kings","27":"Phoenix Coyotes","28":"San Jose Sharks","29":"Columbus Blue Jackets","30":"Minnesota Wild","31":"Minnesota North Stars","32":"Quebec Nordiques","33":"Winnipeg Jets (1979)","34":"Hartford Whalers","35":"Colorado Rockies","44":"New York Americans","46":"Oakland Seals","47":"Atlanta Flames","48":"Kansas City Scouts","49":"Cleveland Barons","51":"Brooklyn Americans","52":"Winnipeg Jets","53":"Arizona Coyotes","54":"Vegas Golden Knights","55":"Seattle Kraken","56":"California Golden Seals","59":"Utah Hockey Club","68":"Utah Mammoth"};
 
-const FIXED_COLORS = { CAN:'#e0162b', USA:'#1d6fa5', RUS:'#7a1620', SWE:'#d4a017', FIN:'#0891b2', CZE:'#d97706', SVK:'#db2777' };
+const FIXED_COLORS = { CAN:'#e0162b', USA:'#0088e8', RUS:'#7a1620', SWE:'#d4a017', FIN:'#00b4d8', CZE:'#d97706', SVK:'#db2777' };
 const EXTRA_PALETTE = ['#2e8b57','#7b4fa3','#0d9488','#9333ea','#65a30d','#0369a1','#be123c','#4d7c0f','#a21caf','#0f766e','#b45309','#4338ca','#15803d','#c2410c','#6d28d9','#0284c7','#ca8a04','#4f46e5','#059669','#dc2626'];
 const COLOR_MAP = {};
 (function assignColors(){
@@ -1040,9 +1033,13 @@ document.getElementById('filter-reset').addEventListener('click', () => {
 });
 
 recompute();
+window.addEventListener('puckmetrics:themechange', () => {
+  renderTeamChart();
+  renderPositionCountryChart();
+});
 
 // --- reactions (no sign-in required) ---
-const REACTION_NAMESPACE = 'nhl-fun-stats-github-io';
+const REACTION_NAMESPACE = 'puckmetrics-github-io';
 const REACTION_PAGE = 'players-by-country';
 
 function reactionStorageKey(key){ return `reacted-${REACTION_PAGE}-${key}`; }
